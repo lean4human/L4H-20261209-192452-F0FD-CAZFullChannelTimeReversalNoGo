@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192452-F0FD-CAZFullChannelTimeReversalNoGo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$, show that no symmetry of the full set of quantum channels on $M_d(\\mathbb{C})$ satisfies $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^\\dagger}$ for every unitary matrix $U$, and that no such symmetry satisfies $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^{\\mathsf T}}$ for every unitary $U$. Here $\\operatorname{Ad}_U(X)=UXU^\\dagger$, and $U^{\\mathsf T}$ is the matrix transpose in a fixed basis.",
+          "title": "Chiribella–Aurell–Życzkowski conjecture on time reversal of quantum channels",
+          "value": "The conjecture asks whether preservation of probabilistic mixtures already rules out extending either unitary time reversal to the full set of channels."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$，证明在 $M_d(\\mathbb{C})$ 上的全体量子信道构成的集合上，不存在对所有酉矩阵 $U$ 都满足 $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^\\dagger}$ 的对称变换，也不存在对所有酉矩阵 $U$ 都满足 $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^{\\mathsf T}}$ 的对称变换。这里 $\\operatorname{Ad}_U(X)=UXU^\\dagger$，$U^{\\mathsf T}$ 表示在固定基下的矩阵转置。",
+          "title": "Chiribella–Aurell–Życzkowski 量子信道时间反演猜想",
+          "value": "这个猜想考察保持概率混合这一条件能否阻止两种酉信道时间反演延伸到全体量子信道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Chiribella",
+          "Erik Aurell",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section V.B, p. 7 (PDF p. 7), the paragraph beginning “It is worth noting that our no-go result applies to the whole set of quantum operations.” The channel conjecture follows Theorem 4. The two unitary reversal rules are given in Section V.A.",
+        "path": "README.md",
+        "prior_credit": "Theorem 4 of Chiribella, Aurell and Życzkowski treats all quantum operations. Section V.A gives the two time-reversal symmetries on bistochastic channels. Section V.B credits Giulio Chiribella and Zixuan Liu, The quantum time flip (Ref. [56], arXiv:2012.03859), with the channel no-go theorem under the additional assumption of composition-order reversal.",
+        "revision": "1ed7d36db24d451a14087944e9ed0ebfe3d6bb9e",
+        "sha256": "f7c4c223e0835e0beb7dd7f4e786dab7d7bfa036de437d7abb5281873a174d02"
+      },
+      "state": "preparing",
+      "target_digest": "2fcbfc37c17d6d85add3406c96e858925c4d00e8329fc5f1b359288fab2448f3"
+    }
+  }
 }
