@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$, show that no symmetry of the full set of quantum channels on $M_d(\\mathbb{C})$",
+      "id": "dimension",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d → ∀ S, ChannelTimeReversal.IsChannelSymmetry (d := d) S →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A channel is a completely positive, trace-preserving complex-linear endomorphism of $M_d(\\mathbb{C})$.",
+      "id": "cptp",
+      "lean_fragment": "def ChannelTimeReversal.IsCPTP {d : ℕ} (Φ : ChannelTimeReversal.MatrixMap d) : Prop :=\n  (∀ (n : ℕ) ⦃X : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ⦄,\n    X.PosSemidef → (ChannelTimeReversal.tensorIdentity Φ n X).PosSemidef) ∧\n  (∀ X, Matrix.trace (Φ X) = Matrix.trace X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A symmetry is a bijection of this channel set onto itself",
+      "id": "bijection",
+      "lean_fragment": "Set.BijOn S {Φ | ChannelTimeReversal.IsCPTP Φ} {Φ | ChannelTimeReversal.IsCPTP Φ} ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $S(p\\Phi+(1-p)\\Psi)=pS(\\Phi)+(1-p)S(\\Psi)$ for every pair of channels $\\Phi,\\Psi$ and every real $p\\in[0,1]$.",
+      "id": "randomisation",
+      "lean_fragment": "    ∀ Φ Ψ, ChannelTimeReversal.IsCPTP Φ → ChannelTimeReversal.IsCPTP Ψ →\n      ∀ p : ℝ, 0 ≤ p → p ≤ 1 →\n        S ((p : ℂ) • Φ + ((1 - p : ℝ) : ℂ) • Ψ) =\n          (p : ℂ) • S Φ + ((1 - p : ℝ) : ℂ) • S Ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture drops the composition-order reversal assumption from the channel result cited as Ref. [56] in the source.",
+      "id": "composition-scope",
+      "lean_fragment": "def ChannelTimeReversal.IsChannelSymmetry {d : ℕ}\n    (S : ChannelTimeReversal.MatrixMap d → ChannelTimeReversal.MatrixMap d) : Prop :=\n  Set.BijOn S {Φ | ChannelTimeReversal.IsCPTP Φ} {Φ | ChannelTimeReversal.IsCPTP Φ} ∧\n    ∀ Φ Ψ, ChannelTimeReversal.IsCPTP Φ → ChannelTimeReversal.IsCPTP Ψ →\n      ∀ p : ℝ, 0 ≤ p → p ≤ 1 →\n        S ((p : ℂ) • Φ + ((1 - p : ℝ) : ℂ) • Ψ) =\n          (p : ℂ) • S Φ + ((1 - p : ℝ) : ℂ) • S Ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{Ad}_U(X)=UXU^\\dagger$, and $U^{\\mathsf T}$ is the matrix transpose in a fixed basis.",
+      "id": "unitary-conjugation",
+      "lean_fragment": "LinearMap.mulRight ℂ (star U) ∘ₗ LinearMap.mulLeft ℂ U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^\\dagger}$ for every unitary matrix $U$",
+      "id": "adjoint-rule",
+      "lean_fragment": "    (¬ ∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n      S (ChannelTimeReversal.unitaryChannel U) = ChannelTimeReversal.unitaryChannel (star U)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that no such symmetry satisfies $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^{\\mathsf T}}$ for every unitary $U$.",
+      "id": "transpose-rule",
+      "lean_fragment": "    (¬ ∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n      S (ChannelTimeReversal.unitaryChannel U) = ChannelTimeReversal.unitaryChannel U.transpose)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ed7d36db24d451a14087944e9ed0ebfe3d6bb9e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition represents completely positive trace-preserving maps on square complex matrices, requires bijectivity and all binary probabilistic mixtures, and states both exclusions separately for every finite dimension at least two.",
+      "credit": "Giulio Chiribella, Erik Aurell and Karol Życzkowski posed the channel conjecture in Section V.B of arXiv:2101.04962v5. They credit Giulio Chiribella and Zixuan Liu for the channel theorem under composition-order reversal. TrureTuring supplies a later formal proof of the full conjecture.",
+      "motivation": "Unitary dynamics admits adjoint and transpose reversal rules, and each extends to bistochastic channels. The authors ask if an intrinsic symmetry of the full channel set can extend either rule when the only structural hypotheses are bijectivity and consistency with randomisation.",
+      "statement": "For every integer $d\\ge 2$, show that no symmetry of the full set of quantum channels on $M_d(\\mathbb{C})$ satisfies $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^\\dagger}$ for every unitary matrix $U$, and that no such symmetry satisfies $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^{\\mathsf T}}$ for every unitary $U$. Here $\\operatorname{Ad}_U(X)=UXU^\\dagger$, and $U^{\\mathsf T}$ is the matrix transpose in a fixed basis.",
+      "title": "Chiribella–Aurell–Życzkowski conjecture on time reversal of quantum channels"
+    },
+    "zh": {
+      "contribution": "Lean 目标用复方阵上的完全正、保迹线性映射表示信道，要求对称变换是保持所有二元概率混合的自双射，并在每个至少为二的有限维数中分别排除两条统一反演规则。",
+      "credit": "Giulio Chiribella、Erik Aurell 和 Karol Życzkowski 在 arXiv:2101.04962v5 的第 V.B 节提出信道猜想。Giulio Chiribella 和 Zixuan Liu 证明了另有复合次序反转假设的信道结果。TrureTuring 给出完整猜想的后续形式证明。",
+      "motivation": "酉演化的伴随和转置反演均可延伸到双随机信道。论文追问，当对称变换仅须为双射且保持概率混合时，能否把其中任一规则延伸至全体量子信道。",
+      "statement": "对每个整数 $d\\ge 2$，证明在 $M_d(\\mathbb{C})$ 上的全体量子信道构成的集合上，不存在对所有酉矩阵 $U$ 都满足 $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^\\dagger}$ 的对称变换，也不存在对所有酉矩阵 $U$ 都满足 $S(\\operatorname{Ad}_U)=\\operatorname{Ad}_{U^{\\mathsf T}}$ 的对称变换。这里 $\\operatorname{Ad}_U(X)=UXU^\\dagger$，$U^{\\mathsf T}$ 表示在固定基下的矩阵转置。",
+      "title": "Chiribella–Aurell–Życzkowski 量子信道时间反演猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192452-F0FD-CAZFullChannelTimeReversalNoGo",
+  "review_scope": {
+    "boundary_cases": "The dimension bound includes d = 2. In d = 1 the unique channel allows both rules. Both probability endpoints are included. Complete positivity includes every finite auxiliary dimension, with dimension zero trivial.",
+    "correspondence": {
+      "conclusion": "For each such symmetry, the universally quantified adjoint rule fails and the universally quantified transpose rule fails. These are two separate exclusions.",
+      "correspondence": "The frozen README and the publication fields match the CPTP and channel symmetry definitions, the unitary conjugation map, the dimension binder, and both individual negated universals in Target.lean.",
+      "definitions": "Sections IV.A and IV.B give complete positivity and trace preservation for channels and the bijective randomisation condition for symmetries. Section V.A gives the two reversal rules explicitly.",
+      "hypotheses": "Fix a finite dimension d at least two and a self-bijection of the CPTP set preserving binary convex combinations at every real probability.",
+      "reviewer": "site-review-ObWryC5X0SMmXmLLazPCqwVCtj5tfD4XdhVTkcjFOZE",
+      "scope": "The target addresses the full channel conjecture from Section V.B. The operation-space theorem, the bistochastic constructions and the time-symmetric variants in Section VI have separate scopes.",
+      "source_statement": "Section V.B, p. 7, after Theorem 4 asks for the no-go theorem on the full quantum channel set once the additional hypothesis in Ref. [56] is lifted."
+    },
+    "dependencies": "The target imports Mathlib and defines the channel, amplification and symmetry locally. The pinned TrureTuring theorem is cited as the later proof and is consumed by the separate Solution.lean.",
+    "domains": "Each system is represented by square complex matrices with d rows and d columns. The symmetry is a self-map of the full CPTP channel set, encoded as a restricted ambient function.",
+    "nonvacuity": "Identity and unitary conjugations supply channels in every admissible dimension, and the identity transformation is a bijective randomisation-consistent channel symmetry.",
+    "preparer": "site-publication-1ed7d36db24d451a14087944e9ed0ebfe3d6bb9e",
+    "reviewer": "site-review-ObWryC5X0SMmXmLLazPCqwVCtj5tfD4XdhVTkcjFOZE",
+    "source_sha256": "f7c4c223e0835e0beb7dd7f4e786dab7d7bfa036de437d7abb5281873a174d02",
+    "target_digest": "2fcbfc37c17d6d85add3406c96e858925c4d00e8329fc5f1b359288fab2448f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Chiribella",
+      "Erik Aurell",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section V.B, p. 7 (PDF p. 7), the paragraph beginning “It is worth noting that our no-go result applies to the whole set of quantum operations.” The channel conjecture follows Theorem 4. The two unitary reversal rules are given in Section V.A.",
+    "path": "README.md",
+    "prior_credit": "Theorem 4 of Chiribella, Aurell and Życzkowski treats all quantum operations. Section V.A gives the two time-reversal symmetries on bistochastic channels. Section V.B credits Giulio Chiribella and Zixuan Liu, The quantum time flip (Ref. [56], arXiv:2012.03859), with the channel no-go theorem under the additional assumption of composition-order reversal.",
+    "revision": "1ed7d36db24d451a14087944e9ed0ebfe3d6bb9e",
+    "sha256": "f7c4c223e0835e0beb7dd7f4e786dab7d7bfa036de437d7abb5281873a174d02"
+  },
+  "source_digest": "f7c4c223e0835e0beb7dd7f4e786dab7d7bfa036de437d7abb5281873a174d02",
+  "sources": {
+    "README.md": {
+      "sha256": "f7c4c223e0835e0beb7dd7f4e786dab7d7bfa036de437d7abb5281873a174d02"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder\n\nabbrev ChannelTimeReversal.MatrixMap (d : ℕ) :=\n  Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ\n\n/-- Tensor a matrix map with the identity on an auxiliary matrix algebra. -/\nnoncomputable def ChannelTimeReversal.tensorIdentity {d : ℕ}\n    (Φ : ChannelTimeReversal.MatrixMap d) (n : ℕ) :\n    Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ →ₗ[ℂ]\n      Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ :=\n  let systemBasis := Matrix.stdBasis ℂ (Fin d) (Fin d)\n  let auxiliaryBasis := Matrix.stdBasis ℂ (Fin n) (Fin n)\n  let tensorBasis := Module.Basis.tensorProduct systemBasis auxiliaryBasis\n  let coefficients := LinearMap.toMatrix tensorBasis tensorBasis\n    (TensorProduct.map Φ (LinearMap.id : ChannelTimeReversal.MatrixMap n))\n  let reindex := Equiv.prodProdProdComm (Fin d) (Fin d) (Fin n) (Fin n)\n  let jointBasis := Matrix.stdBasis ℂ (Fin d × Fin n) (Fin d × Fin n)\n  Matrix.toLin jointBasis jointBasis (Matrix.reindex reindex reindex coefficients)\n\ndef ChannelTimeReversal.IsCPTP {d : ℕ} (Φ : ChannelTimeReversal.MatrixMap d) : Prop :=\n  (∀ (n : ℕ) ⦃X : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ⦄,\n    X.PosSemidef → (ChannelTimeReversal.tensorIdentity Φ n X).PosSemidef) ∧\n  (∀ X, Matrix.trace (Φ X) = Matrix.trace X)\n\ndef ChannelTimeReversal.IsChannelSymmetry {d : ℕ}\n    (S : ChannelTimeReversal.MatrixMap d → ChannelTimeReversal.MatrixMap d) : Prop :=\n  Set.BijOn S {Φ | ChannelTimeReversal.IsCPTP Φ} {Φ | ChannelTimeReversal.IsCPTP Φ} ∧\n    ∀ Φ Ψ, ChannelTimeReversal.IsCPTP Φ → ChannelTimeReversal.IsCPTP Ψ →\n      ∀ p : ℝ, 0 ≤ p → p ≤ 1 →\n        S ((p : ℂ) • Φ + ((1 - p : ℝ) : ℂ) • Ψ) =\n          (p : ℂ) • S Φ + ((1 - p : ℝ) : ℂ) • S Ψ\n\nnoncomputable def ChannelTimeReversal.unitaryChannel {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) : ChannelTimeReversal.MatrixMap d :=\n  LinearMap.mulRight ℂ (star U) ∘ₗ LinearMap.mulLeft ℂ U\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ S, ChannelTimeReversal.IsChannelSymmetry (d := d) S →\n    (¬ ∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n      S (ChannelTimeReversal.unitaryChannel U) = ChannelTimeReversal.unitaryChannel (star U)) ∧\n    (¬ ∀ U ∈ Matrix.unitaryGroup (Fin d) ℂ,\n      S (ChannelTimeReversal.unitaryChannel U) = ChannelTimeReversal.unitaryChannel U.transpose)\n",
+    "state": "preparing",
+    "target_digest": "2fcbfc37c17d6d85add3406c96e858925c4d00e8329fc5f1b359288fab2448f3"
+  },
+  "target_id": "proposition"
+}
