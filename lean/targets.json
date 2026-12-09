@@ -24,6 +24,30 @@
           "value": "这个猜想考察保持概率混合这一条件能否阻止两种酉信道时间反演延伸到全体量子信道。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimension bound includes d = 2. In d = 1 the unique channel allows both rules. Both probability endpoints are included. Complete positivity includes every finite auxiliary dimension, with dimension zero trivial.",
+        "correspondence": {
+          "conclusion": "For each such symmetry, the universally quantified adjoint rule fails and the universally quantified transpose rule fails. These are two separate exclusions.",
+          "correspondence": "The frozen README and the publication fields match the CPTP and channel symmetry definitions, the unitary conjugation map, the dimension binder, and both individual negated universals in Target.lean.",
+          "definitions": "Sections IV.A and IV.B give complete positivity and trace preservation for channels and the bijective randomisation condition for symmetries. Section V.A gives the two reversal rules explicitly.",
+          "hypotheses": "Fix a finite dimension d at least two and a self-bijection of the CPTP set preserving binary convex combinations at every real probability.",
+          "reviewer": "site-review-ObWryC5X0SMmXmLLazPCqwVCtj5tfD4XdhVTkcjFOZE",
+          "scope": "The target addresses the full channel conjecture from Section V.B. The operation-space theorem, the bistochastic constructions and the time-symmetric variants in Section VI have separate scopes.",
+          "source_statement": "Section V.B, p. 7, after Theorem 4 asks for the no-go theorem on the full quantum channel set once the additional hypothesis in Ref. [56] is lifted."
+        },
+        "dependencies": "The target imports Mathlib and defines the channel, amplification and symmetry locally. The pinned TrureTuring theorem is cited as the later proof and is consumed by the separate Solution.lean.",
+        "domains": "Each system is represented by square complex matrices with d rows and d columns. The symmetry is a self-map of the full CPTP channel set, encoded as a restricted ambient function.",
+        "evidence": {
+          "audit_sha256": "8bcc643fb58f6766b03770cd0424f03c8e0246beaaf8a20275d9247ea8499b64",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c605ff4092655d3527a91e8ab2e85f2c08b974e645637fe3c698b24911315715"
+        },
+        "nonvacuity": "Identity and unitary conjugations supply channels in every admissible dimension, and the identity transformation is a bijective randomisation-consistent channel symmetry.",
+        "preparer": "site-publication-1ed7d36db24d451a14087944e9ed0ebfe3d6bb9e",
+        "reviewer": "site-review-ObWryC5X0SMmXmLLazPCqwVCtj5tfD4XdhVTkcjFOZE",
+        "source_sha256": "f7c4c223e0835e0beb7dd7f4e786dab7d7bfa036de437d7abb5281873a174d02",
+        "target_digest": "2fcbfc37c17d6d85add3406c96e858925c4d00e8329fc5f1b359288fab2448f3"
+      },
       "source": {
         "authors": [
           "Giulio Chiribella",
@@ -36,7 +60,7 @@
         "revision": "1ed7d36db24d451a14087944e9ed0ebfe3d6bb9e",
         "sha256": "f7c4c223e0835e0beb7dd7f4e786dab7d7bfa036de437d7abb5281873a174d02"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2fcbfc37c17d6d85add3406c96e858925c4d00e8329fc5f1b359288fab2448f3"
     }
   }
