@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension one the channel set is a singleton and the identity symmetry satisfies both unitary rules.",
+      "clause": "dimension",
+      "conclusion": "The two exclusions must hold in each eligible dimension separately, including in dimension two.",
+      "definitions": "Fin d indexes rows and columns of the complex matrix algebra of the common input and output system.",
+      "dependencies": "The finite matrix model is provided by Target.lean lines 5–6 and the dimension binder occurs at line 40.",
+      "hypotheses": "The hypothesis 2 ≤ d selects the nontrivial finite-dimensional instances of the source question.",
+      "nonvacuity": "Dimension two is admissible, and each eligible dimension has an identity channel and identity symmetry.",
+      "quantifiers": "The dimension is universally quantified before the symmetry, with the lower bound inclusive.",
+      "scope_and_credit": "Section IV.A assumes finite-dimensional systems. Section V frames the two unitary rules for a system and its time reverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Amplification at n = 1 tests ordinary positivity and n = 0 contributes the trivial empty matrix condition.",
+      "clause": "cptp",
+      "conclusion": "The channel condition gives the carrier for S and both maps entering every probabilistic mixture.",
+      "definitions": "A channel is complex-linear by its MatrixMap type and satisfies both amplified positivity and trace equality.",
+      "dependencies": "Target.lean lines 9–20 form Φ tensor the auxiliary identity using matrix-unit bases and joint index reordering.",
+      "hypotheses": "The positivity implication takes a positive semidefinite matrix. Trace preservation is required for all matrices.",
+      "nonvacuity": "The identity channel satisfies both conjuncts, and unitary conjugations are channels in every eligible dimension.",
+      "quantifiers": "Complete positivity ranges over every finite auxiliary dimension and every positive semidefinite input at that size.",
+      "scope_and_credit": "Section IV.A gives the channel condition inside the space of completely positive operations. Section V.B asks about the full channel set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive dimension the null map fails trace preservation, so fixation of the null operation is outside the carrier.",
+      "clause": "bijection",
+      "conclusion": "The exclusions apply to intrinsic channel symmetries, with no extension to an operation symmetry required.",
+      "definitions": "Set.BijOn expresses that the restriction maps into, is injective on, and is surjective onto that same set.",
+      "dependencies": "The ambient function is used only on CPTP inputs in the relevant conditions, since mixtures and unitary channels are CPTP.",
+      "hypotheses": "The bijection and binary mixture requirements are both hypotheses of IsChannelSymmetry.",
+      "nonvacuity": "The identity function on MatrixMap is bijective on the channel set and preserves every binary mixture.",
+      "quantifiers": "For each dimension the theorem quantifies over every S whose restriction is a bijection on the whole CPTP set.",
+      "scope_and_credit": "Section IV.B Definition 3 models reversible transformations by bijections. Proposition 1 identifies their restrictions as channel symmetries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included and reduce to the corresponding single-channel identity. Interior mixtures are also required.",
+      "clause": "randomisation",
+      "conclusion": "Applying S to the mixture gives the mixture of the two images with their original respective weights.",
+      "definitions": "The two scalar weights are real probabilities, embedded in the complex scalars acting on the space of maps.",
+      "dependencies": "A convex mixture remains CPTP because positive semidefiniteness is convex and the two trace-preserving weights sum to one.",
+      "hypotheses": "Both arguments satisfy IsCPTP and the two inequalities are imposed on the same real probability.",
+      "nonvacuity": "Equal channels and endpoint weights are allowed, and the identity symmetry satisfies the equality for interior weights too.",
+      "quantifiers": "The condition holds for every pair of CPTP maps and for every real p between zero and one inclusive.",
+      "scope_and_credit": "Section IV.B Definition 3 item 1 explicitly requires consistency with every binary randomisation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A symmetry on the smaller bistochastic set remains compatible with the conclusion about the full CPTP set.",
+      "clause": "composition-scope",
+      "conclusion": "The statement excludes a uniform unitary reversal even when composition-order reversal is dropped.",
+      "definitions": "Composition-order reversal would impose a further identity for images of sequential composites.",
+      "dependencies": "The conjecture is encoded directly as wishpool_target_prop with the displayed IsChannelSymmetry as its hypothesis.",
+      "hypotheses": "The Lean predicate consists of bijectivity and the binary mixture identity. It places no condition on sequential composites.",
+      "nonvacuity": "The identity symmetry is among the transformations considered by the target hypotheses in every eligible dimension.",
+      "quantifiers": "The quantifier over S admits every CPTP-set bijection preserving binary randomisations.",
+      "scope_and_credit": "Section V.B credits Chiribella and Liu, Ref. [56], with the theorem under the added hypothesis. The paper leaves its removal open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary induces the identity channel, and ordinary transpose of a unitary is again unitary.",
+      "clause": "unitary-conjugation",
+      "conclusion": "The two rule outputs use unitary conjugation with star U and U.transpose as the respective new matrices.",
+      "definitions": "The composition applies left multiplication by U first and then right multiplication by star U, the conjugate transpose.",
+      "dependencies": "Target.lean lines 35–37 define the constructor and lines 41–44 explicitly keep the unitary group arguments.",
+      "hypotheses": "Both reversal tests explicitly restrict U to Matrix.unitaryGroup, so the conjugation is a CPTP map.",
+      "nonvacuity": "The unitary group contains the identity and supplies conjugation channels on the chosen matrix algebra.",
+      "quantifiers": "The constructor gives the linear map on every matrix X for each U occurring in the two unitary rules.",
+      "scope_and_credit": "Section V.A writes the forward channel as conjugation and describes the adjoint and fixed-basis transpose reversals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary can obey the adjoint equation for a symmetry. The exclusion concerns validity for all unitaries.",
+      "clause": "adjoint-rule",
+      "conclusion": "The first conjunct asserts that a single S satisfying the adjoint rule uniformly is impossible.",
+      "definitions": "On complex matrices star is conjugate transpose, which equals the inverse on a unitary matrix.",
+      "dependencies": "The clause uses the IsChannelSymmetry and unitaryChannel definitions in Target.lean lines 27–37.",
+      "hypotheses": "The only restrictions on S are that it is a channel-set bijection and it preserves binary mixtures.",
+      "nonvacuity": "The unitary identity belongs to the tested domain and non-scalar unitaries exist already in dimension two.",
+      "quantifiers": "For each admissible d and S, the universal assertion of the adjoint rule over all unitary U is negated.",
+      "scope_and_credit": "Section V.A p. 6 defines the inverse rule, and the channel conjecture in Section V.B follows Theorem 4 with the same rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The transpose fixes the identity matrix, so the test at the identity alone cannot settle this universal rule.",
+      "clause": "transpose-rule",
+      "conclusion": "A symmetry satisfying the transpose rule uniformly is excluded even if the adjoint rule fails for it.",
+      "definitions": "Matrix.transpose is the ordinary transpose in the fixed matrix coordinates Fin d.",
+      "dependencies": "The equation is equality of complex-linear maps. It uses the same conjugation constructor as the adjoint branch.",
+      "hypotheses": "The required S again ranges over all bijective randomisation-consistent transformations of the CPTP set.",
+      "nonvacuity": "The group contains the identity and the transpose operation gives another unitary for every unitary tested.",
+      "quantifiers": "The second conjunct separately negates the universal assertion of the transpose rule for each fixed d and S.",
+      "scope_and_credit": "Section V.A pp. 6–7 introduces the transpose alternative and the full-channel question in Section V.B carries both alternatives.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c605ff4092655d3527a91e8ab2e85f2c08b974e645637fe3c698b24911315715",
+  "repository": "lean4human/L4H-20261209-192452-F0FD-CAZFullChannelTimeReversalNoGo",
+  "reviewer_operation": "site-review-ObWryC5X0SMmXmLLazPCqwVCtj5tfD4XdhVTkcjFOZE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact README substrings and Lean fragments cover the finite dimension and full CPTP carrier, channel-set bijectivity, the binary mixture identity for all channel pairs and real probabilities, the removal of the composition-order hypothesis, unitary conjugation in fixed coordinates, and both separately negated universal reversal rules. This is the whole conjecture in Section V.B read with Sections IV and V.A. Theorem 4 proves the related result for the space of all operations, and Section VI.D considers alternative time-symmetric variants.",
+  "source_digest": "f7c4c223e0835e0beb7dd7f4e786dab7d7bfa036de437d7abb5281873a174d02",
+  "target_id": "proposition"
+}
